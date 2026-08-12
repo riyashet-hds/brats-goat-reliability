@@ -1,0 +1,8 @@
+{
+  "figure": "fig_violin_dice",
+  "date": "2026-07-17",
+  "config": {
+    "single": "/path/to/goat-project/eval/fold_0/per_case.csv",
+    "ensemble": "/path/to/goat-project/eval/ensemble_fold0/per_case.csv"
+  }
+}

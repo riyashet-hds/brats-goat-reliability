@@ -1,0 +1,8 @@
+{
+  "figure": "fig_stress_dice",
+  "date": "2026-07-17",
+  "config": {
+    "single": "/path/to/goat-project/eval/stress/curves.csv",
+    "ensemble": "/path/to/goat-project/eval/stress_ens/curves.csv"
+  }
+}

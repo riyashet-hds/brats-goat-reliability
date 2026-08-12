@@ -1,0 +1,15 @@
+# Line endings are pinned here rather than left to each contributor's git config.
+# The shell and SLURM scripts run on a Linux cluster: a CRLF ending makes bash fail with
+# "\r: command not found", which is a confusing way to lose an afternoon.
+*.sh     text eol=lf
+*.slurm  text eol=lf
+*.py     text eol=lf
+*.md     text eol=lf
+*.json   text eol=lf
+*.csv    text eol=lf
+*.cff    text eol=lf
+Dockerfile text eol=lf
+
+# Never let git "fix" these.
+*.pdf binary
+*.png binary

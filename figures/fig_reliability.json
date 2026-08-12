@@ -1,0 +1,8 @@
+{
+  "figure": "fig_reliability",
+  "date": "2026-07-17",
+  "config": {
+    "single": "/path/to/goat-project/eval/reliability/single.json",
+    "ensemble": "/path/to/goat-project/eval/reliability/ensemble.json"
+  }
+}

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Reliability analysis for BraTS-GoAT segmentation: a controlled robustness study of deep-ensemble uncertainty"
+authors:
+  - family-names: "Shet"
+    given-names: "Riya Deepak"
+    orcid: "https://orcid.org/0009-0000-4183-8107"
+    affiliation: "University of Birmingham"
+  - family-names: "Zhang"
+    given-names: "Le"
+    orcid: "https://orcid.org/0000-0002-3848-0017"
+    affiliation: "University of Birmingham"
+year: 2026
+license: Apache-2.0
+repository-code: "https://github.com/riyashet-hds/brats-goat-reliability"

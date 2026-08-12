@@ -1,0 +1,14 @@
+# Never commit data or weights. This repository is code and aggregate results only.
+*.nii.gz
+*.npz
+*.pth
+model/
+data/
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
