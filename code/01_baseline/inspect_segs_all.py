@@ -2,25 +2,26 @@
 
 Closes the integrity gap (shape + label values on every case, not a sample) and
 measures how often each tumour sub-region is present. Sub-region presence is the
-dissertation-relevant signal: a case with no enhancing tumour is where an
+signal that matters for reliability: a case with no enhancing tumour is where an
 over-confident model silently hallucinates one.
 
-Run: python workspace/01_baseline/inspect_segs_all.py
+Run: python code/01_baseline/inspect_segs_all.py
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import nibabel as nib
 
-DATA = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/train_labeled")
-OUT = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/_audit")
-TOOLING = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/workspace/research_practice/tooling")
-sys.path.insert(0, str(TOOLING))
+ROOT = Path(os.environ.get("GOAT_ROOT", "."))
+DATA = ROOT / "data" / "train_labeled"
+OUT = ROOT / "data" / "_audit"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/plot_style.py
 from plot_style import apply_style, save_fig, REGION_COLORS  # noqa: E402
 
 cases = sorted(p for p in DATA.iterdir() if p.is_dir() and p.name.startswith("BraTS-GoAT-"))

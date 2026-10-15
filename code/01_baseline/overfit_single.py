@@ -1,16 +1,17 @@
-"""Step 2 of the experiment recipe: overfit a single batch.
+"""Pipeline check: overfit a single batch.
 
 Prove a minimal pipeline can memorise one tumour-centred patch (loss -> ~0,
 region Dice -> ~1) before spending any GPU. If a tiny net cannot memorise a
 handful of voxels, the pipeline is broken. CPU-friendly, disposable, reproducible
 from config. Device-agnostic, so it also runs unchanged on a Colab GPU.
 
-Run: python workspace/01_baseline/overfit_single.py
+Run: python code/01_baseline/overfit_single.py
 """
 
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -23,11 +24,11 @@ import torch.nn.functional as F
 import matplotlib
 matplotlib.use("Agg")
 
-DATA = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/train_labeled")
-OUT = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/_audit/overfit")
+ROOT = Path(os.environ.get("GOAT_ROOT", "."))
+DATA = ROOT / "data" / "train_labeled"
+OUT = ROOT / "data" / "_audit" / "overfit"
 OUT.mkdir(parents=True, exist_ok=True)
-TOOLING = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/workspace/research_practice/tooling")
-sys.path.insert(0, str(TOOLING))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # code/plot_style.py
 from plot_style import apply_style, save_fig, REGION_COLORS  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 

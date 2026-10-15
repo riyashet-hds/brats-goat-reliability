@@ -1,6 +1,6 @@
 """Accumulate reliability-diagram bins (confidence vs empirical accuracy) per region: single model or ensemble.
 
-Runs on BEAR (reads the validation softmax .npz). Uses the SAME recipe as the reported ECE (per-region
+Runs on the cluster (reads the validation softmax .npz). Uses the SAME recipe as the reported ECE (per-region
 binary P(region) on the relevant mask), pools voxels into confidence bins over [0,1], and writes per-bin
 mean-confidence, accuracy, count and the pooled ECE to JSON. plot_reliability.py draws the diagram.
 

@@ -1,24 +1,24 @@
-"""Track A driver: run the 03_evaluation metrics on nnU-Net fold-0 validation predictions.
+"""Driver: run the 03_evaluation metrics on nnU-Net fold-0 validation predictions.
 
-Turns the fold-0 pseudo-Dice (0.825, per-class, internal split) into the honest headline:
+Turns the fold-0 pseudo-Dice (0.825, per-class, internal split) into the region-level headline:
 region WT/TC/ET Dice / HD95 / NSD per case, aggregated, plus per-region calibration (ECE) and
 failure-detection (AUROC, AURC) computed on the per-region relevant mask.
 
 It reuses the TESTED functions in this folder (seg_metrics, reliability_metrics); it adds no new
 metric maths, only the plumbing from files -> arrays -> those functions -> tables.
 
-Inputs (defaults are the BlueBEAR paths for user your-username):
+Inputs (defaults assume the project layout under $GOAT_ROOT):
   --pred_dir  nnU-Net fold_0/validation/  (holds {case}.nii.gz argmax preds, {case}.npz softmax)
   --gt_dir    nnUNet_raw/.../labelsTr/    (holds {case}.nii.gz ground-truth labels {0,1,2,3})
   --out_dir   where per_case.csv + summary.json are written
 
-Honesty notes baked in:
+Reporting choices:
   * ET is reported BOTH over all cases AND over ET-present cases only. The 33 no-ET cases score
     Dice 1 trivially (agreed absence), which inflates the naive ET mean; BraTS/QU-BraTS report the
-    ET-present subset, so we show both and never quote only the flattering one.
+    ET-present subset, so both are reported.
   * Calibration is PER REGION and BINARY: it calibrates P(WT)/P(TC)/P(ET), the model's probability
     that a voxel is in each nested region, NOT the multiclass max-confidence (which the background
-    class dominates, giving a misleading ECE ~0.38 / AUROC < 0.5, see hypothesis_log 2026-07-04).
+    class dominates, giving a misleading ECE ~0.38 / AUROC < 0.5).
   * It is scored on the per-region RELEVANT mask: union of the GT region and the predicted region
     (P >= 0.5), dilated 2 voxels. All-brain per-region ECE is drowned by easy true-negatives (every
     method looks near-perfect and identical); the relevant mask is where the methods actually differ.
@@ -115,7 +115,7 @@ def _region_probs(aligned):
     """Binary region probabilities from the aligned softmax (channels 0=bg, 1=NCR, 2=ED, 3=ET).
 
     P(WT) = 1 - P(bg) = NCR+ED+ET, P(TC) = NCR+ET, P(ET) = ET. Each is the model's probability that a
-    voxel belongs to that nested region: the honest quantity to calibrate, and free of the background
+    voxel belongs to that nested region: the right quantity to calibrate, and free of the background
     class that swamps a multiclass max-confidence.
     """
     return {"WT": 1.0 - aligned[0], "TC": aligned[1] + aligned[3], "ET": aligned[3]}
@@ -149,7 +149,7 @@ def main():
     # ---- per-case region metrics (the trustworthy headline) ----
     rows = []            # one dict per case
     # per-region PER-CASE reliability scalars (one score per case on its relevant mask, then averaged
-    # across cases; pooling voxels across cases can invert a global AUROC, see hypothesis_log 2026-07-04)
+    # across cases; pooling voxels across cases can invert a global AUROC)
     calib = {r: {"ece": [], "aurc": [], "auroc": [], "acc": [], "conf": []} for r in REGIONS}
     calib_ok, calib_skipped = 0, 0
     rng = np.random.default_rng(0)
@@ -240,7 +240,7 @@ def main():
         for k in ("dice", "hd95", "nsd"):
             v = arr[f"{r}_{k}"]
             summary["regions"][r][k] = {"mean": float(v.mean()), "median": float(np.median(v))}
-    # honest ET on ET-present cases only
+    # ET on ET-present cases only
     summary["ET_present_only"] = {
         k: {"mean": float(arr[f"ET_{k}"][et_present].mean()),
             "median": float(np.median(arr[f"ET_{k}"][et_present]))}

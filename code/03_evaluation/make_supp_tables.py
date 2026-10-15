@@ -2,15 +2,16 @@
 
 Nothing here is typed by hand twice. Every number in supp.tex that came from a run is written by this
 script from `supp_numbers.json`, `supp_leaderboard.json` or `supp_failures.json`, so a table can never
-drift away from the data it claims to report. Run it from `workspace/03_evaluation/`; it writes
-`../06_submission/paper/supp_tables.tex`, which `supp.tex` \input{}s.
+drift away from the data it claims to report. It reads `results/*.json` and writes
+`results/supp_tables.tex`.
 """
 import json
 
-HERE = ""
-N = json.load(open("supp_numbers.json"))
-L = json.load(open("supp_leaderboard.json"))
-FA = json.load(open("supp_failures.json"))
+import os
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "results")
+N = json.load(open(os.path.join(HERE, "supp_numbers.json")))
+L = json.load(open(os.path.join(HERE, "supp_leaderboard.json")))
+FA = json.load(open(os.path.join(HERE, "supp_failures.json")))
 R = ["WT", "TC", "ET"]
 out = []
 w = out.append
@@ -177,5 +178,5 @@ for name, val in (("SNpoor", FA["n_poor"]), ("SNflagged", FA["n_flagged"]),
 w(r"\newcommand{\SFailCorr}{%.3f}" % FA["r"])
 w(r"\newcommand{\SAurocDisMean}{%.3f}" % FA["auroc_dis_mean"])
 
-open("../06_submission/paper/supp_tables.tex", "w", encoding="utf-8").write("\n".join(out) + "\n")
-print("wrote ../06_submission/paper/supp_tables.tex  (%d lines)" % len(out))
+open(os.path.join(HERE, "supp_tables.tex"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+print("wrote results/supp_tables.tex  (%d lines)" % len(out))

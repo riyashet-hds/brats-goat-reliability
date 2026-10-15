@@ -1,56 +1,42 @@
-# Docker build/run notes
+# Inference container
 
-Container for BraTS-GoAT Task 3: 5-fold nnU-Net ensemble. Full context in
-`../SUBMISSION_MASTER_PROMPT.md`; term definitions in `../glossary_submission.md`.
+Docker image used for the BraTS-GoAT 2026 Task 3 submission: a 5-fold nnU-Net v2 ensemble
+(ResEnc-L, 3d_fullres). Model weights are not included in this repository.
 
-## 1. Bring the model in (copy, never move the originals)
+## Input and output
 
-From BlueBEAR, copy the trained 5-fold results into `model/` so this exact path exists:
+- `/input` (read-only): one folder per case, each holding the four modalities
+  `*-t1n.nii.gz`, `*-t1c.nii.gz`, `*-t2w.nii.gz`, `*-t2f.nii.gz`.
+- `/output`: one prediction per case, written flat as `<caseID>.nii.gz`, with the same geometry as
+  the input. Labels: 1 = necrotic core, 2 = oedema, 3 = enhancing tumour.
+- No network access is needed at runtime.
+
+## Build
+
+Place the trained model so this path exists, then build:
 
 ```
 docker/model/Dataset501_BraTSGoAT/nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres/
-    plans.json  dataset.json  fold_0/  fold_1/  fold_2/  fold_3/  fold_4/
+    plans.json  dataset.json  fold_0/ ... fold_4/   (each with checkpoint_final.pth)
 ```
 
-Each `fold_X/` needs `checkpoint_final.pth`. From Windows PowerShell (cd into this `docker/` folder first,
-so scp does not misread the `C:` drive letter as a hostname):
-
-```
-cd "C:\Users\riya1\Desktop\semester_2\Dissertation\workspace\06_submission\docker"
-scp -r your-username@bluebear.bham.ac.uk:/path/to/goat-project/nnUNet_results/Dataset501_BraTSGoAT ./model/
-```
-
-(Only the `nnUNetTrainer__...__3d_fullres` config is needed; you can delete other configs from the copy to
-shrink the image. Keep `plans.json`, `dataset.json`, and the five `fold_X/checkpoint_final.pth`.)
-
-## 2. Build
-
-```
-cd "C:\Users\riya1\Desktop\semester_2\Dissertation\workspace\06_submission"
+```bash
 docker build -t brats-goat:latest docker/
 ```
 
-If the base image tag fails to pull, edit the `ARG BASE=` line in `Dockerfile` to a tag that exists
-(matching BlueBEAR's torch 2.7.1 / CUDA 12.6 is ideal).
+## Run
 
-## 3. Tier-1 CPU smoke test (laptop, correctness only)
-
-Put 1-2 copied GoAT cases under `../test/input/<caseID>/` (each with its 4 `*-t1n/-t1c/-t2w/-t2f.nii.gz`).
-Then, from `06_submission/`:
-
-```
-docker run --rm --network none \
-  --env NNUNET_DEVICE=cpu \
-  --volume "$PWD/test/input":/input:ro \
-  --volume "$PWD/test/output":/output:rw \
-  --memory=16g --shm-size=8g \
+```bash
+docker run --rm --network none --gpus all \
+  -v /path/to/input:/input:ro -v /path/to/output:/output \
   brats-goat:latest
-python test/check_outputs.py test/input test/output
 ```
 
-CPU inference is slow (minutes to tens of minutes per case); 1-2 cases is enough to prove the I/O contract.
-`check_outputs.py` must report every case OK (flat naming + geometry match).
+For a quick CPU check on one or two cases, add `--env NNUNET_DEVICE=cpu --env NNUNET_FOLDS="0"`.
 
-## 4. Push + GPU test + submit
+## Settings
 
-See `../SUBMISSION_MASTER_PROMPT.md` steps 5-7 (Synapse push, BlueBEAR Apptainer A100 timing test, submit).
+- Test-time mirroring is off by default (`NNUNET_DISABLE_TTA=1`). It costs about 8x inference time
+  for a small accuracy gain. Without it, the 451-case validation set ran in 15 min 46 s on one A100,
+  and the container matches the configuration behind the reported leaderboard result.
+- nnU-Net is pinned to 2.8.0, the version the model was trained with.

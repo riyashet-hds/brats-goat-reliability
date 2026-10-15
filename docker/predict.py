@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BraTS-GoAT (Task 3) container entrypoint: 5-fold nnU-Net ensemble inference.
 
-Contract (BraTS_challenge/BraTS_instructions.txt):
+Contract (BraTS-GoAT 2026 container instructions):
   - /input  : read-only, one sub-folder per case, each with the 4 modality .nii.gz files.
   - /output : write predictions FLAT as <caseID>.nii.gz (no sub-folders), geometry matching the input.
   - no network at runtime.

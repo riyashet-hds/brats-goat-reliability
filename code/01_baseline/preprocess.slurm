@@ -6,7 +6,7 @@
 #SBATCH --job-name=goat-preprocess
 #SBATCH --account=your-slurm-account
 #SBATCH --qos=bbdefault
-#SBATCH --constraint=icelake        # match the venv's Ice Lake modules (EL8-ice); if rejected, see runbook Step 5
+#SBATCH --constraint=icelake        # match the venv's Ice Lake modules (EL8-ice); if rejected, drop this line and rebuild the venv on the assigned node type
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G

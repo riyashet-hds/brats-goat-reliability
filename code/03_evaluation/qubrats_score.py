@@ -16,7 +16,7 @@ Uncertainty maps must be normalized to 0..100 (higher = more uncertain), per reg
 CAVEAT (from the paper): the score is partially gameable (treating all positives as
 certain minimises FTP), so report it alongside calibration + AUROC, never alone.
 
-Run the self-test:  python workspace/03_evaluation/qubrats_score.py
+Run the self-test:  python code/03_evaluation/qubrats_score.py
 """
 
 from __future__ import annotations

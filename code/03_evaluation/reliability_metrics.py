@@ -1,4 +1,4 @@
-"""Reliability / uncertainty metrics: the dissertation's differentiator.
+"""Reliability / uncertainty metrics: calibration and error detection.
 
 Two questions this answers:
 1. CALIBRATION - do the model's probabilities mean what they say? -> ECE + reliability
@@ -12,7 +12,7 @@ These operate on flat arrays, so they work at voxel level (per case) or case lev
 QU-BraTS uncertainty score is the BraTS-specific UQ metric and is added next; it needs
 careful matching to the paper (Mehta et al., QU-BraTS, arXiv:2112.10074) before use.
 
-Run the self-test:  python workspace/03_evaluation/reliability_metrics.py
+Run the self-test:  python code/03_evaluation/reliability_metrics.py
 """
 
 from __future__ import annotations

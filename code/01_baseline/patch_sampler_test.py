@@ -1,20 +1,21 @@
 """Minimal data-loader + patch-sampler test (pre-Colab pipeline check).
 
-Step 2 proved the model fits one fixed patch. This exercises the data-FEEDING
-path that Step 2 never touched: many cases loaded, random + foreground-balanced
+overfit_single.py proved the model fits one fixed patch. This exercises the data-FEEDING
+path that check never touched: many cases loaded, random + foreground-balanced
 patch extraction with edge handling, multi-case batch collation, and throughput.
 The key guarantee is part 3: overfit a frozen multi-case batch drawn THROUGH the
 sampler, which proves the whole feed -> collate -> fit path, not just the model.
 
 Deliberately minimal (no augmentation, num_workers=0, train-only); nnU-Net brings
-its own loader later. Reuses the verified Step-2 components.
+its own loader later. Reuses the verified components from overfit_single.py.
 
-Run: python workspace/01_baseline/patch_sampler_test.py
+Run: python code/01_baseline/patch_sampler_test.py
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -25,17 +26,16 @@ from torch.utils.data import Dataset, DataLoader
 import matplotlib
 matplotlib.use("Agg")
 
-BASE = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/workspace/01_baseline")
+BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 from overfit_single import (  # noqa: E402  (reuse, do not re-implement)
     load_case, znorm, TinyUNet3D, dice_ce_loss, region_dice, MODS, select_cases, DATA,
 )
-TOOLING = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/workspace/research_practice/tooling")
-sys.path.insert(0, str(TOOLING))
+sys.path.insert(0, str(BASE.parent))  # code/plot_style.py
 from plot_style import apply_style, save_fig, REGION_COLORS  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-OUT = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/_audit/sampler")
+OUT = Path(os.environ.get("GOAT_ROOT", ".")) / "data" / "_audit" / "sampler"
 OUT.mkdir(parents=True, exist_ok=True)
 
 config = dict(

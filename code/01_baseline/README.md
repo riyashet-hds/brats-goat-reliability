@@ -1,11 +1,13 @@
-# P1 — Compute & baseline (the fallback spine)
+# Data preparation and training
 
-**Goal.** Stand up compute and a strong, reproducible baseline that guarantees a defensible thesis.
+| Script | Purpose |
+|---|---|
+| `inspect_data.py`, `inspect_segs_all.py` | Data audit: missing modalities, shapes, label values, sub-region presence |
+| `overfit_single.py`, `patch_sampler_test.py` | Pipeline checks before full training (overfit one batch; data-loader test) |
+| `convert_goat_to_nnunet.py` | Converts BraTS-GoAT cases to nnU-Net v2 format (labels kept as {0,1,2,3}) |
+| `colab_nnunet.py` | Small-subset nnU-Net check in Google Colab (run cell by cell) |
+| `nnunet_env.sh`, `download.slurm`, `preprocess.slurm` | Environment, data download and preprocessing on a SLURM cluster |
+| `train_fold0.slurm`, `train_folds1-4.slurm` | 5-fold nnU-Net training (one A100 per fold) |
+| `nnUNetTrainer_ens.py`, `train_ensemble.slurm` | Seeded trainers for the 3-member deep ensemble on fold 0 |
 
-**Method.** Confirm the BlueBEAR GPU workflow and what Zhang's group can provide. Reproduce a strong
-nnU-Net / MONAI baseline on the agreed BraTS 2026 cohort. Log Dice and HD95.
-
-**Output.** A working baseline with logged metrics; this is the fallback spine that stands even if a
-later novel method underperforms.
-
-**Exit gate.** The baseline runs end-to-end on confirmed compute.
+The run order is in the main README. Set `GOAT_ROOT` to your project root first.

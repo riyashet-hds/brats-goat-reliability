@@ -1,15 +1,15 @@
 """Segmentation metrics for BraTS-GoAT, per region (WT / TC / ET).
 
 Dice (DSC), HD95 (95th-percentile Hausdorff), and NSD (normalized surface Dice),
-with explicit BraTS empty-reference handling: a case with no enhancing tumour (our
-Step-1 finding: 33 such cases) makes ET Dice/HD95 undefined unless handled. This is
+with explicit BraTS empty-reference handling: a case with no enhancing tumour (33 such
+cases in the training set) makes ET Dice/HD95 undefined unless handled. This is
 the foundation the whole evaluation rests on, so it is tested against known answers
 in __main__.
 
 Label mapping (GoAT, verified): 1=NCR, 2=ED, 3=ET. Regions:
   WT = 1∪2∪3   TC = 1∪3 (NCR+ET)   ET = 3
 
-Run the self-test:  python workspace/03_evaluation/seg_metrics.py
+Run the self-test:  python code/03_evaluation/seg_metrics.py
 """
 
 from __future__ import annotations

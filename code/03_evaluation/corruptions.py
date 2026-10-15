@@ -3,8 +3,7 @@
 Takes a case's 4 MRI modalities and degrades image QUALITY in realistic, MRI-specific ways at graded
 severity, WITHOUT touching the anatomy, so the ground-truth segmentation stays valid. Feeding the corrupted
 images through the trained model (inference) then shows how performance and uncertainty respond as quality
-drops. This is the controllable stand-in for the missing GoAT cohort labels (see glossary: "Robustness and
-synthetic distribution shift").
+drops. This is a controllable stand-in for the GoAT cohort labels, which are not released.
 
 Corruptions (index 0 = clean no-op; higher = stronger, capped at realistic QC-passing degradation):
   noise : additive Gaussian noise inside the brain (sigma as a fraction of the brain intensity std)

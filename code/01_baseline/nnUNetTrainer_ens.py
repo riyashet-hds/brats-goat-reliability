@@ -4,8 +4,8 @@ Identical to nnU-Net's default trainer except each variant fixes a distinct rand
 trained on the SAME split (fold 0) differ only by weight initialisation and data ordering. That is a true
 deep ensemble: independent seeds on one shared training set, evaluated on that split's held-out fold, so the
 held-out cases are unseen by EVERY member. This is the clean vehicle for ensemble uncertainty, unlike the
-5-fold CV ensemble whose members trained on overlapping data (see glossary: "Cross-validation ... not a clean
-ensemble"; and "Lost in the Folds", arXiv:2605.18329).
+5-fold CV ensemble whose members trained on overlapping data, so they are not independent (see
+"Lost in the Folds", arXiv:2605.18329).
 
 Ensemble members for our 3-seed deep ensemble on fold 0:
   member 0 = the existing default-trainer fold 0   (nnUNetTrainer__nnUNetResEncUNetLPlans__3d_fullres/fold_0)

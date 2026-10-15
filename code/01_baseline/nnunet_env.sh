@@ -12,7 +12,7 @@ PROJECT_ROOT=/path/to/goat-project
 # before any other module load). On a login shell that base env is already active.
 module load "${MODULE_BEARAPPS}"               # prerequisite bundle for the PyTorch module
 module load "${MODULE_PYTORCH}"                # provides CUDA-matched torch + the base Python
-source "${PROJECT_ROOT}/venv/bin/activate"     # the venv built once in setup (Step 2)
+source "${PROJECT_ROOT}/venv/bin/activate"     # the venv built once during setup
 
 # nnU-Net reads/writes everything via these three env vars; keep them on RDS.
 export nnUNet_raw="${PROJECT_ROOT}/nnUNet_raw"

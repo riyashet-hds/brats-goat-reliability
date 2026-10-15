@@ -1,16 +1,17 @@
-"""Step 1 of the experiment recipe: become one with the data.
+"""Data audit: look at the data before training anything.
 
 A by-hand audit of the BraTS-GoAT labeled training set. Catches the silent data
 bugs (missing modality, shape mismatch, stray label value, non-skull-stripped
 volume) before any training. Reproducible: fixed seed, prints a report, saves a
-montage. Outputs go to data/_audit/ (local, beside the data, not the workspace).
+montage. Outputs go to $GOAT_ROOT/data/_audit/.
 
-Run: python workspace/01_baseline/inspect_data.py
+Run: python code/01_baseline/inspect_data.py
 """
 
 from __future__ import annotations
 
 import json
+import os
 import random
 from collections import Counter
 from pathlib import Path
@@ -21,8 +22,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-DATA = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/train_labeled")
-OUT = Path(r"C:/Users/riya1/Desktop/semester_2/Dissertation/data/_audit")
+ROOT = Path(os.environ.get("GOAT_ROOT", "."))
+DATA = ROOT / "data" / "train_labeled"
+OUT = ROOT / "data" / "_audit"
 OUT.mkdir(parents=True, exist_ok=True)
 MODS = ["t1n", "t1c", "t2w", "t2f"]
 SAMPLE_N = 40

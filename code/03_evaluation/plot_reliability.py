@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research_practice", "tooling"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from plot_style import apply_style, save_fig, PALETTE   # noqa: E402
 import matplotlib.pyplot as plt   # noqa: E402
 

@@ -1,11 +1,11 @@
 #!/bin/bash
-# Track A: run the 03_evaluation region + reliability metrics on fold-0 validation predictions.
+# Run the 03_evaluation region + reliability metrics on fold-0 validation predictions.
 # CPU-only (HD95/NSD distance transforms are heavy) -> a compute node, NOT the login node.
 #   sbatch eval_fold0.slurm
 #SBATCH --job-name=goat-eval-f0
 #SBATCH --account=your-slurm-account
 #SBATCH --qos=bbdefault
-#SBATCH --constraint=icelake        # match the venv's Ice Lake modules (EL8-ice); if rejected see runbook Step 5
+#SBATCH --constraint=icelake        # match the venv's Ice Lake modules (EL8-ice); if rejected, drop this line and rebuild the venv on the assigned node type
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G

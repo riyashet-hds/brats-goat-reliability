@@ -1,8 +1,8 @@
 # BraTS-GoAT Task 3 — 5-fold nnU-Net ensemble inference container.
-# Build (from workspace/06_submission/):  docker build -t brats-goat:latest docker/
+# Build (from the repository root):  docker build -t brats-goat:latest docker/
 #
 # The base must carry CUDA <= 13.0 (challenge limit for Tasks 1-3). This tag is a sensible default;
-# if it fails to pull, swap it for one that exists (e.g. match BlueBEAR: torch 2.7.1 / CUDA 12.6).
+# if it fails to pull, swap it for one that exists (e.g. torch 2.7.1 / CUDA 12.6, matching the training environment).
 ARG BASE=pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
 FROM ${BASE}
 

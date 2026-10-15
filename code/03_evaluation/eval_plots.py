@@ -1,11 +1,11 @@
 """Evaluation plots: reliability diagram, risk-coverage, QU-BraTS curves, group bars.
 
-Reuses the house plot style (research_practice/tooling/plot_style.py) so every figure
+Reuses the shared plot style (code/plot_style.py) so every figure
 is consistent and saved with provenance. Each function accepts an existing `ax`/`axes`
 (to compose), or makes and saves its own figure when `save=<name>` is given.
 
 Run the self-test (builds a demo overview figure):
-  python workspace/03_evaluation/eval_plots.py
+  python code/03_evaluation/eval_plots.py
 """
 
 from __future__ import annotations
@@ -20,10 +20,10 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "research_practice" / "tooling"))
+sys.path.insert(0, str(HERE.parent))
 from plot_style import apply_style, save_fig, REGION_COLORS  # noqa: E402
 
-OUT = HERE.parent.parent / "data" / "_audit"
+OUT = HERE.parent.parent / "figures"
 
 
 def reliability_diagram(bins, ece, ax=None, save=None):

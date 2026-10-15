@@ -5,10 +5,10 @@ labels) into per-cohort breakdowns + the in-distribution-vs-unseen generalizatio
 with a significance test. Following the QU-BraTS paper's recommendation, we keep the
 per-case arrays and report distributions + significance, not just means.
 
-Cohort labels plug in here when Zhang answers (real cohorts) or via proxy
+Cohort labels plug in here when real cohort metadata is available, or via proxy
 distribution-shift splits otherwise.
 
-Run the self-test:  python workspace/03_evaluation/aggregate.py
+Run the self-test:  python code/03_evaluation/aggregate.py
 """
 
 from __future__ import annotations

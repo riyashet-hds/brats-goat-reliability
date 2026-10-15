@@ -4,7 +4,7 @@
 # NOT meant to run as `python colab_nnunet.py`). Set Runtime -> Change runtime type
 # -> GPU first.
 #
-# Goal (Step 3, Part 1): get nnU-Net correct cheaply before the full BlueBEAR run.
+# Goal: get nnU-Net correct cheaply before the full cluster run.
 # This validates the data format, the label mapping (3 = ET), preprocessing, and the
 # GPU training loop on a small subset. The converted dataset transfers to BlueBEAR.
 #
@@ -80,7 +80,7 @@ os.environ["nnUNet_results"] = "/content/nnunet/nnUNet_results"
 for k in ("nnUNet_raw", "nnUNet_preprocessed", "nnUNet_results"):
     os.makedirs(os.environ[k], exist_ok=True)
 
-# %% 8. Verify dataset integrity + preprocess (nnU-Net's own version of our Step-1 audit)
+# %% 8. Verify dataset integrity + preprocess (nnU-Net's own version of the data audit in inspect_data.py)
 !nnUNetv2_plan_and_preprocess -d 501 --verify_dataset_integrity
 
 # %% 9. Short SANITY train (just confirm the GPU loop runs and Dice moves; not a result)

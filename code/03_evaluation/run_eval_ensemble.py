@@ -1,8 +1,8 @@
 """Evaluate the deep ensemble (K seed-members on the fold-0 split) and its uncertainty.
 
 The members all trained on the SAME fold-0 training set with different seeds, so the fold-0 validation
-cases (271) are unseen by every member and their softmaxes can be averaged and compared cleanly (see
-glossary: "Cross-validation ... not a clean ensemble"). This driver:
+cases (271) are unseen by every member and their softmaxes can be averaged and compared cleanly (unlike
+the 5-fold ensemble, whose members share training data). This driver:
 
   1. averages the members' (geometry-aligned) softmaxes -> ensemble probability P_ens;
   2. scores the ensemble SEGMENTATION (Dice/HD95/NSD from argmax P_ens) with the tested seg_metrics;
@@ -11,12 +11,12 @@ glossary: "Cross-validation ... not a clean ensemble"). This driver:
   4. reports TWO uncertainty signals for failure detection:
        - confidence : 1 - max(P_ens, 1-P_ens)          (the ensemble's own softmax confidence)
        - disagreement : variance across members of P_m(region)   (the epistemic ensemble signal)
-     The question the thesis asks is whether disagreement beats single-model confidence at flagging
+     The question is whether disagreement beats single-model confidence at flagging
      errors (higher AUROC) and whether the ensemble is better calibrated (lower ECE) than fold 0.
 
 Everything reuses the tested helpers in run_eval_fold0.py and the metric modules; no new metric maths.
 
-Run on BlueBEAR once the seed members have trained:
+Run on the cluster once the seed members have trained:
   python run_eval_ensemble.py            # defaults to the 3 fold-0 members below
 """
 
